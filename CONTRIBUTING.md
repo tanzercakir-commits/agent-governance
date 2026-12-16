@@ -12,4 +12,8 @@ Before proposing a normative change:
 6. Add or update an example when semantics change.
 7. Check that the proposal does not create a silent bypass for ordinary task ordering, verifier separation or evidence provenance.
 
+Use the [project map](docs/PROJECT_MAP.md) to trace affected callers and tests.
+Update it in the same PR when those relationships change. Keep temporary
+outputs isolated and remove only your own disposable files before handoff.
+
 Public contributions should use pull requests. No accepted plan-amendment file in an instantiated target repository should ever be edited in place.

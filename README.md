@@ -89,6 +89,22 @@ Other skills can complement this after their rules are reconciled. This is a
 design focus, not a measured claim of better speed, cost or code quality.
 See the [comparison and sources](docs/COMPARISON.md) for more detail.
 
+## Everyday work in all three profiles
+
+At setup, the agent maps the project's main functions, callers, dependencies
+and tests in existing documentation or `docs/PROJECT_MAP.md`. See
+[this repository's map](docs/PROJECT_MAP.md) for a worked example.
+
+1. Before editing, check the relevant paths against source and look up earlier
+   mistakes in existing notes. Use the map to choose which callers to test.
+2. Update affected entries alongside the code when relationships change.
+3. Before handoff, compare the map and the final diff. Clean up only disposable
+   files the task created and still owns. Preserve user files, deliverables
+   and evidence. Leave uncertain files in place and flag them.
+
+The [guide](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1b-everyday-practices-for-all-profiles)
+describes these steps. They require no background monitor or automatic file deletion.
+
 ## Safeguards for common agent mistakes
 
 The guide includes practices for the failures seen during development and review:
@@ -121,13 +137,14 @@ Read UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md in full and inspect this project.
 Choose the lightest profile that fits the risk: PRACTICAL by default,
 REVIEWED for material engineering risk, and STRICT for high-assurance work.
 Preserve existing work and stricter project rules. Use our real tests and CI.
+Set up the project map and safe cleanup practices in section 1B.
 Keep unrelated improvements in the backlog.
 Prepare changes on a separate branch and show the results before any
 protected merge or settings change.
 ```
 
-PRACTICAL reuses the project's existing CI and adds only missing planning and
-tracking records. STRICT also prepares dedicated governance workflows and
+PRACTICAL reuses the project's existing CI and adds only missing records and
+working instructions. STRICT also prepares dedicated governance workflows and
 protections; installing those controls requires explicit owner authorization.
 
 **Using an Agent Skill:** copy the whole

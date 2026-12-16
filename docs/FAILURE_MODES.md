@@ -26,6 +26,8 @@ others exposed operational reliability problems. They are not all new attacks.
 | OF-07 | Generic diagnostics hide the cause, a status report outlives its evidence, or public artifacts/history reveal private working data. | Preserve a concise sanitized failure record and later resolution. Distinguish preparation, execution and accepted completion. Inspect the actual exported files, reachable history, commit attribution and release metadata before publication. | Useful error codes/statuses and scoped evidence pointers; artifact hashes and public-surface inspection. Never copy credentials, personal data or private response bodies into a public incident log. |
 | OF-08 | **Governance amplification:** a small product change triggers repeated full audits, new evidence machinery, new benchmark infrastructure or release-grade provenance without a matching risk increase. Delivery slows while the control surface grows. | Classify the change PRACTICAL/REVIEWED/STRICT first. Use the cheapest evidence that can falsify the relevant failure mode; repeat full verification only when earlier evidence is invalidated. Move optional process improvements to backlog. | Compare product-change scope with governance work, repeated checks and newly introduced control surface. Record the risk premise that justified any escalation. |
 | OF-09 | **Scope-expansion blocker:** a verifier finds a useful improvement outside current acceptance and turns it into mandatory work, so one FIFO item recursively creates more blockers. | Block only failed acceptance, a relevant required gate, material changed-scope risk or invalid required evidence. Record other findings as deferred work with a pointer to the discovery. | The blocking finding names the violated acceptance/gate/risk/evidence boundary. Deferred findings remain visible but do not prevent completion. |
+| OF-10 | A stale map hides a caller or points to a removed dependency. | Trace relevant [map entries](PROJECT_MAP.md) against current source and manifests. Update affected links with the change. | Current caller, function, dependency and focused test paths. |
+| OF-11 | Temporary output leaks into a package or cleanup deletes someone else's work. | Isolate disposable files and verify task ownership before removal. Preserve pre-existing files, deliverables and evidence, including ignored files. | Compare the final diff, scratch area and package contents with the initial state and intended outputs. |
 
 ## A small working record
 
@@ -41,9 +43,10 @@ before recording private context. Keep only the context needed to resume:
 
 Append a short resolution instead of erasing the earlier failure. Expected
 negative tests are not incidents. An error in a verifier's helper is not by
-itself evidence of a product defect. Read the relevant recent notes when resuming;
-do not repeatedly load an entire historical transcript or repeat completed checks
-merely to reconstruct context.
+itself evidence of a product defect. When starting or resuming work, use the
+affected map entries to find past mistakes and apply still-relevant corrections.
+Avoid reloading entire transcripts or repeating completed checks merely to
+reconstruct context.
 
 The record supports diagnosis and coordination. It cannot mark a task complete,
 grant permission, replace authenticated evidence, edit a completion ledger or
@@ -67,6 +70,12 @@ specified by the task lifecycle. Refresh that evidence and all required external
 gates; retained notes never substitute for them. A body-only change does not itself
 require another unchanged-source build when its existing exact-head evidence still
 qualifies.
+
+For a package check, suppose an ignored `dist/` already contains a user's
+archive. Build into a fresh temporary directory. Remove the disposable test
+extraction once checks finish, keep requested packages and failure evidence,
+and leave the original archive untouched. If an unexpected file appears in
+the temporary directory, leave it in place and flag it at handoff.
 
 ## Enforcement and evaluation limits
 

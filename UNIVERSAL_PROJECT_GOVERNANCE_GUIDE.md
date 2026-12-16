@@ -19,7 +19,7 @@ Your first actions are:
 3. Ask the owner only for values that cannot be discovered safely.
 4. Choose the operating profile before adding machinery. Default to PRACTICAL unless a STRICT trigger below is present or the owner explicitly requests high assurance.
 5. Create a dedicated bootstrap branch. Never bootstrap directly on the default branch.
-6. For PRACTICAL, create or adapt only the common planning/queue/decision artifacts and the repository's real CI path. For STRICT, instantiate the complete reference layout below.
+6. Apply section 1B in every project. For PRACTICAL and REVIEWED, reuse the common records and real CI path in section 1A. For STRICT, instantiate the complete reference layout below.
 7. Replace every `{{PLACEHOLDER}}` in generated repository artifacts; fail if any remain. Keep this source guide outside the target repository or exclude its exact filename from the scan.
 8. Add project-specific CI commands without weakening existing tests.
 9. Run the checks required by the chosen profile. A STRICT bootstrap always requires the full governance suite and a read-only independent verifier.
@@ -45,6 +45,7 @@ The minimum durable surface is:
 - an ordered TODO/work queue;
 - a completion/progress record;
 - an owner-visible decision/deferred-work record;
+- a function and dependency map in existing project documentation or `docs/PROJECT_MAP.md`;
 - the repository's existing branch protection, CI, tests, and ordinary PR review.
 
 PRACTICAL keeps task history durable without pretending priorities never change:
@@ -64,7 +65,7 @@ because this guide can describe them.
 Routine loop:
 
 ```text
-inspect -> implement -> focused tests -> project CI -> review -> merge -> next task
+inspect -> implement and update map -> focused tests -> project CI -> cleanup -> review -> merge -> next task
 ```
 
 Adjacent small routine tasks may be completed in one bounded branch/PR when they
@@ -126,6 +127,57 @@ Sections 2–19 below are the **STRICT reference implementation** unless a secti
 explicitly says otherwise. PRACTICAL or REVIEWED projects must not claim STRICT's
 attempt-history, provenance, or fail-closed publication guarantees unless they
 actually implement and commission those controls.
+
+## 1B. Everyday practices for all profiles
+
+Apply these practices in PRACTICAL, REVIEWED and STRICT. At bootstrap, put them
+in the project's usual agent instructions and point to the actual map and
+working notes. Reuse existing records. Section 4 includes a compact version.
+These practices add no CI status, write permission or completion authority.
+Keep working records outside protected plans, ledgers and finalizer writes.
+Read-only reviewers report discrepancies and leave changes to the implementer.
+
+### Map functions and dependencies
+
+Create or refresh a versioned project map at bootstrap. Use an existing
+architecture page that can change alongside the code, or `docs/PROJECT_MAP.md`.
+Start with the main flows, using real entry points, callers, source files,
+manifests, configuration and tests. Group small helpers by responsibility.
+For a new project, mark planned flows as unverified until code exists.
+
+| Capability and callers | Entry point and responsibility | Dependencies and effects | Focused checks |
+|---|---|---|---|
+| Order totals from checkout and invoice export | `orders/pricing.py` → `total()` rounds the final amount | Calls `tax.rate()`, reads currency rules from `currencies.json` | `tests/test_pricing.py`, checkout and invoice totals |
+
+Before editing or diagnosing a failure, follow the relevant rows in both
+directions. Check callers, internal dependencies and external services against
+current source, including indirect consumers such as jobs or event handlers.
+Use the affected paths to select checks. Mark uncertain links as unknown.
+Update affected rows in the same change when functions, callers, dependencies,
+side effects or tests change. Remove stale links after moves or deletions.
+Before review, compare the map with the diff. Leave unrelated rows alone.
+
+When starting or resuming work, look for recurring mistakes on those paths
+in existing incident notes, reviews and failed checks. Verify that earlier
+corrections still apply before acting. For example, if past pricing fixes
+missed invoice export, test the same rounding case through both callers.
+Follow the incident and retry rules under “Operational reliability” in section 4.
+
+### Clean up temporary files
+
+Before writing, note existing changes and files in the work area, including
+untracked and ignored files. Isolate new scratch output and track what this
+task creates. Remove it when no longer needed or at handoff, including after
+failed checks. Recheck each path immediately before removal. Only remove
+unchanged, disposable files created by this task within its authorized work
+area. Never follow symlinks or use blanket clean, reset or wildcard deletion.
+
+Preserve user work, pre-existing or shared files, tracked files, deliverables,
+required evidence and retained diagnostics. Ignored or untracked status alone
+never proves ownership. Leave uncertain items in place and report the path
+and reason safely. Route obsolete project files through normal scoped review.
+Recheck the final diff, working tree and scratch area against the starting
+state. Report any leftovers or blockers in the existing handoff.
 
 ---
 
@@ -193,10 +245,10 @@ The initial `_No completed implementation tasks yet._` PROGRESS sentinel is vali
 
 ## 3. Required repository layout
 
-The complete layout below is the **STRICT** reference layout. A PRACTICAL project
-may keep its existing repository structure and add only the common plan/queue/
-progress/decision artifacts that are missing; it should not install unused
-privileged workflows or credentials.
+The complete layout below is the **STRICT** reference layout. PRACTICAL and
+REVIEWED can keep the existing structure and add only missing records from
+sections 1A and 1B. They should avoid unused privileged workflows and
+credentials. Substitute the project's actual map path throughout.
 
 Create or adapt this structure for STRICT:
 
@@ -225,6 +277,7 @@ Create or adapt this structure for STRICT:
 │       ├── governance-final.yml
 │       └── main-audit.yml
 ├── docs/
+│   ├── PROJECT_MAP.md
 │   └── GOVERNANCE_AUTOMATION.md
 └── tools/
     └── governance/
@@ -265,6 +318,13 @@ Read in full, in this order:
 5. the front task in `TODO.md`
 6. the newest relevant records in `PROGRESS.md`
 7. relevant records in `DECISIONS.md`
+8. affected flows in `docs/PROJECT_MAP.md` and relevant incident notes
+
+## Project map and cleanup
+
+- At start or resume, check the map against current source, manifests and tests. Trace callers, dependencies and side effects to select checks. Update affected rows and remove stale references in the same change. Mark uncertain links as unknown.
+- Note existing work, including ignored and untracked files, before writing. Isolate scratch files. At handoff or sooner, recheck ownership and remove only unchanged, disposable files this task created in its authorized area. Never follow symlinks or use bulk deletion. Preserve user work, shared, pre-existing and tracked files, deliverables and retained evidence. Leave uncertain files in place and report why.
+- Compare the final diff, map, working tree and scratch area with the starting state. Keep working notes outside protected records. Reviewers stay read-only.
 
 ## Verification proportionality
 
@@ -279,7 +339,7 @@ Read in full, in this order:
 ## Operational reliability
 
 - Verify the repository root, remote identity, branch/head and relevant paths before acting. Read the actual CI adapter and command prerequisites; discover filenames instead of guessing them. Recheck volatile facts after a checkout or context change.
-- Keep a compact working note with those facts, unresolved assumptions and links to existing evidence. Reuse an existing task note or a local ignored file; verify exclusion before storing private context. Notes never grant authorization or satisfy completion gates.
+- Keep a compact working note with those facts, unresolved assumptions and links to existing evidence. Reuse an existing task note or a local ignored file and verify exclusion before storing private context. At start or resume, check relevant notes and failed checks for recurring mistakes and apply verified corrections before acting. Notes never grant authorization or satisfy completion gates.
 - Check external interfaces at the pinned revision and with the intended credential role. Do not assume every token exposes the same fields or that an acknowledged write is immediately visible. Use only the protocol's permitted bounded readback.
 - Record each noticed mistake briefly: observed failure, impact, sanitized evidence, known cause or unknown, correction and any related earlier incident. Include verifier/helper mistakes; exclude expected negative tests. Preserve earlier entries and append resolutions. Never log credentials or private response bodies in public artifacts.
 - Before repeating a failed operation, identify the newly verified fact or concrete correction and whether repetition is permitted. Stop the unchanged affected action when neither exists; continue independent authorized work. An ambiguous remote write requires the existing read-only recovery path, never an invented retry or compensating write.
@@ -386,12 +446,12 @@ Runs only from code already present on the protected default branch. For ordinar
 
 ## STRICT task lifecycle
 
-1. Confirm the front task and clean working state.
+1. Confirm the front task and clean working state. Identify existing local files to preserve.
 2. Create one task branch from current `{{DEFAULT_BRANCH}}`.
 3. Record a unique implementer-run identity in the PR body.
-4. Implement only the authorized atomic scope.
+4. Consult the project map and relevant working notes. Implement only the authorized atomic scope and update affected map entries.
 5. Run project CI, governance tests, and relevant adversarial checks.
-6. Push a stable implementation head and open a draft PR.
+6. Clean up temporary files as specified in AGENTS.md and check the map against the diff. Push a stable implementation head and open a draft PR.
 7. Wait for exact-head CI success.
 8. Finalize the PR body, including exact-head evidence and either `None.` or canonical discovered queue additions; mark it ready.
 9. After every head/body/ready change, dispatch `governance-pr.yml` on `{{DEFAULT_BRANCH}}` with the exact PR number and implementation head. Wait for that default-branch run to complete successfully and verify its producer, code SHA, target SHA and status binding. An automatic PR-event green status alone is insufficient completion evidence.
@@ -2108,7 +2168,7 @@ Do not keep a permanent human bypass. If a critical commissioning repair cannot 
 
 ### Phase A — Local bootstrap
 
-1. Finalize baseline PLAN/TODO/PROGRESS initial content and create `plans/amendments/README.md`.
+1. Set up the map and working practices in section 1B. Finalize baseline PLAN/TODO/PROGRESS initial content and create `plans/amendments/README.md`.
 2. Pin PLAN hash.
 3. Configure the real project CI adapter.
 4. Run project CI.
@@ -2166,6 +2226,7 @@ The receiving agent may declare bootstrap complete only when all boxes are true:
 - [ ] TODO front and next task exist and match the effective roadmap (baseline plus accepted amendments).
 - [ ] PROGRESS has only the documented bootstrap record or is empty before bootstrap merge.
 - [ ] DECISIONS contains every owner-authorized exception.
+- [ ] The project map covers the main flows. Agent instructions reference it and explain safe cleanup.
 - [ ] Project CI adapter performs a real clean verification.
 - [ ] Governance tests cover all mandatory cases.
 - [ ] Repository self-check passes.
@@ -2198,6 +2259,7 @@ After adding this guide to a new conversation, the owner may say:
 ```text
 Read UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md in full and treat it as the bootstrap specification.
 Inspect the repository first. Ask only for unresolved bootstrap variables.
+Set up the project map and safe cleanup in section 1B.
 Create the governance system on a dedicated bootstrap branch, including all docs,
 tests, GitHub Actions workflows, ruleset payload, and live commissioning evidence.
 Do not begin ordinary product work until bootstrap acceptance and independent

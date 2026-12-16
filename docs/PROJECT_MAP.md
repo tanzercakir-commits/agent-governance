@@ -1,0 +1,23 @@
+# Project map
+
+Use this page to find the callers and checks affected by a change. Each
+function links to its defining file. Check the current source before editing
+and update the affected rows in the same change. Local checks use Python
+3.10+ and its standard library.
+
+| Flow and callers | Functions and dependencies | Outputs and focused checks |
+|---|---|---|
+| Build the guide for readers and the [Skill](../skills/project-governance-bootstrap/SKILL.md) | [`render_guide()`](../scripts/build_guide.py) joins [numbered parts](../spec/README.md) and embeds both Python contracts below. The packager also calls it. | The [root guide](../UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md) and [Skill reference](../skills/project-governance-bootstrap/references/UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md) must match. Run `python3 scripts/build_guide.py --check` and [source tests](../tests/test_spec_contract.py). |
+| Project an amendment into the queue | [`project_amendment()`](../spec/reference/projection.py) calls [`parse_todo()`](../spec/reference/projection.py) and [`task_id()`](../spec/reference/projection.py) to validate UTF-8 task blocks and IDs. | Returns queue bytes for the protocol's amendment consumers. [Projection tests](../tests/test_projection.py) cover pending, terminal and malformed input. |
+| Model publication and validation attempts | [`run_phase()`](../spec/reference/attempts.py) and [`reconciled_success()`](../spec/reference/attempts.py) use [`checked_history()`](../spec/reference/attempts.py). The caller supplies the store, work and publication callbacks. | The model records claims and outcomes. [Attempt tests](../tests/test_attempts.py) use local SQLite and exercise concurrency and ambiguous results. |
+| Validate changes in [CI](../.github/workflows/validate.yml) | [Repository checks](../scripts/validate_repo.py) inspect the guide, Skill and workflow pins. [`run()`](../scripts/check_mutations.py) runs selected tests on the original source and on temporary copies with seeded defects. | CI also runs the full unit suite, including [action input checks](../tests/test_action_inputs.py) against the [pinned fixture](../tests/fixtures/app-token-input-contract.json), then packages both archives. |
+| Package locally, in CI or during release | [`build()`](../scripts/package_release.py) uses [VERSION](../VERSION), [`public_files()`](../scripts/package_release.py), the guide builder and [`verify_skill()`](../scripts/package_release.py). | Source ZIP, standalone Skill ZIP and `SHA256SUMS`. [Distribution tests](../tests/test_distribution.py) check archive contents and reproducibility. |
+| Publish a release | The manual [release workflow](../.github/workflows/release.yml) calls the packager, GitHub CLI and attestation actions. | Publishes release assets and verifies the tag. [Workflow tests](../tests/test_release_workflow.py) inspect the workflow offline. |
+
+## Example change
+
+When adding a public example, follow its links from the README through
+`public_files()` to the source archive. A link can work in a checkout and
+break in the ZIP. Check the extracted copy before handoff. Keep the standalone
+Skill self-contained and put disposable extraction files in a fresh temporary
+directory. Preserve existing output directories and any requested packages.
