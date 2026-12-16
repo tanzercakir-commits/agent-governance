@@ -15,7 +15,7 @@ PUBLIC_FILES = (
     "RELEASE_CHECKLIST.md", "UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md",
     ".github/workflows/validate.yml", ".github/workflows/release.yml", "docs/DESIGN.md", "docs/THREAT_MODEL.md",
     "docs/COMPARISON.md", "docs/SOURCES.md", "docs/VALIDATION.md", "docs/FAILURE_MODES.md",
-    "spec/README.md", "plans/amendments/README.md",
+    "docs/PROJECT_MAP.md", "spec/README.md", "plans/amendments/README.md",
     "examples/plan-amendments/PA-0001.md",
     "methods/README.md",
     "methods/low-level-contract/METHOD.md",

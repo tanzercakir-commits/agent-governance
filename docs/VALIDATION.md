@@ -33,6 +33,12 @@ constructs deterministic archives and verifies them after extraction. That is
 file portability evidence; it does not demonstrate that every coding agent
 correctly follows the skill.
 
+The distribution test checks relative links in the [project map](PROJECT_MAP.md)
+against the source ZIP and resolves linked Python functions in their modules.
+It cannot establish that every dependency is documented. Source tests check
+that the map and cleanup instructions reach the guide, agent template and
+Skill. File ownership and safe cleanup still require judgment in each project.
+
 The source suite includes regression coverage for the profile boundary and checks
 that profile notes do not enter any of the six embedded workflow sections. That
 guard catches the reviewed profile-note defect; it is not a general YAML parser.

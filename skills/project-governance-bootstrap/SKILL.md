@@ -45,7 +45,7 @@ Before making governance changes, read [`references/UNIVERSAL_PROJECT_GOVERNANCE
 
 1. Inspect the target repository without changing it. Preserve unrelated work and stricter controls.
 2. Classify the repository/change surface. Default to PRACTICAL unless a STRICT trigger exists or the owner explicitly requests high assurance.
-3. For PRACTICAL, reuse the project's existing branch protection, CI and review path. Add only missing plan/queue/progress/decision artifacts; do not create privileged governance infrastructure by default.
+3. Apply section 1B of the guide in every project. For PRACTICAL, reuse existing branch protection, CI and review. Add only missing records and instructions. Do not create privileged governance infrastructure by default.
 4. For REVIEWED work, add one fresh read-only independent review of the stable exact diff and relevant evidence.
 5. For STRICT, follow the complete reference guide: dedicated bootstrap branch, normative files, governance package, pinned workflows, project-CI adapter, provenance/status bindings, independent verifier, rulesets and commissioning.
 6. Keep task scope bounded. A finding blocks only failed acceptance, a relevant required gate, material changed-scope risk, or invalid required evidence.
@@ -54,6 +54,14 @@ Before making governance changes, read [`references/UNIVERSAL_PROJECT_GOVERNANCE
 9. Allow bounded batching of adjacent PRACTICAL routine tasks when each task's acceptance remains explicit. Do not silently batch REVIEWED/STRICT work.
 10. Prefer focused deterministic checks before broad review. Repeat a full audit only when new evidence invalidates it.
 11. Report the selected profile and why; never claim STRICT guarantees from a PRACTICAL setup.
+
+## Daily work in every profile
+
+Carry these rules into the project's agent instructions at bootstrap.
+
+- Create or refresh a function and dependency map in the existing architecture docs or `docs/PROJECT_MAP.md`. Before changes, verify relevant callers, dependencies and tests against source. Update affected rows in the same change.
+- At start or resume, consult existing incident notes and failed checks for recurring mistakes on those paths. Apply relevant verified corrections before acting.
+- Note existing work before writing. Isolate temporary files and clean up only verified, unchanged, disposable files this task created in its authorized area. Preserve user work, ignored or untracked files of uncertain origin, tracked files, deliverables and evidence. Avoid bulk deletion and symlinks. Check the diff, map and workspace before handoff and report anything left unresolved. Reviewers remain read-only.
 
 ## Non-negotiable behaviors
 

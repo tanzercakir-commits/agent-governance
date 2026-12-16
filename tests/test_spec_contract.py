@@ -138,6 +138,22 @@ class SourceRegressions(unittest.TestCase):
         self.assertIn("not raw-byte or edit-history binding", self.text)
         self.assertIn("Missing/non-string API bodies", self.text)
 
+    def test_project_map_and_cleanup_travel_with_the_guide_and_skill(self):
+        common = self.text.split("## 1B. Everyday practices for all profiles", 1)[1].split("## 2. ", 1)[0]
+        agents = section(self.text, "## Project map and cleanup")
+        skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("PRACTICAL, REVIEWED and STRICT", common)
+        self.assertIn("docs/PROJECT_MAP.md", section(self.text, "## Required reading before work"))
+        self.assertIn("docs/PROJECT_MAP.md", skill)
+        for name, body in (("guide", common), ("instructions", agents), ("skill", skill)):
+            with self.subTest(name=name):
+                for term in ("callers", "dependencies", "same change", "disposable",
+                             "untracked", "ignored", "symlinks", "evidence"):
+                    self.assertIn(term, body)
+        self.assertIn("never proves ownership", common)
+        self.assertIn("Leave uncertain", common)
+        self.assertIn("recurring mistakes", section(self.text, "## Operational reliability"))
+
     def test_profile_notes_never_enter_embedded_workflows(self):
         for workflow in (
             "build-and-test.yml",
