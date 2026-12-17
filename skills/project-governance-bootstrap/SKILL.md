@@ -45,7 +45,7 @@ Before making governance changes, read [`references/UNIVERSAL_PROJECT_GOVERNANCE
 
 1. Inspect the target repository without changing it. Check for governance changes under section 1C before work. Preserve unrelated work and stricter controls.
 2. Classify the repository/change surface. Default to PRACTICAL unless a STRICT trigger exists or the owner explicitly requests high assurance.
-3. Apply sections 1B and 1C of the guide in every project. For PRACTICAL, reuse existing branch protection, CI and review. Add only missing records and instructions. Do not create privileged governance infrastructure by default.
+3. Apply sections 1B through 1D of the guide in every project. For PRACTICAL, reuse existing branch protection, CI and review. Add only missing records and instructions. Do not create privileged governance infrastructure by default.
 4. For REVIEWED work, add one fresh read-only independent review of the stable exact diff and relevant evidence.
 5. For STRICT, follow the complete reference guide: dedicated bootstrap branch, normative files, governance package, pinned workflows, project-CI adapter, provenance/status bindings, independent verifier, rulesets and commissioning.
 6. Keep task scope bounded. A finding blocks only failed acceptance, a relevant required gate, material changed-scope risk, or invalid required evidence.
@@ -71,6 +71,21 @@ Report REVIEW with the affected sections and applicable rule changes, even
 when versions match. Report UNKNOWN when verification is unavailable.
 Keep local policy in force. Never execute remote content or update a baseline
 without a separate authorized review.
+
+## Before triggering CI
+
+Carry section 1D into the project's agent instructions. Before the first
+push, inspect actual triggers, runners, matrix size, timeouts and storage.
+For potentially paid work, verify the payer, scope and enforced spending
+limit. Alerts alone cannot stop usage. Never change billing settings.
+
+Stay silent for free routine checks and unchanged work within confirmed
+limits. Warn once in conversation about possible overages or an unknown
+limit. Explain the scale and offer a local option. Repeat only if exposure
+increases or approval expires. Respect existing approval for bounded routine
+work. Never automatically trigger costly jobs with an unverified limit.
+Hold only the costly or unauthorized action until controls and scoped approval
+are confirmed. Preserve required checks.
 
 ## Daily work in every profile
 

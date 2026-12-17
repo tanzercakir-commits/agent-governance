@@ -13,6 +13,11 @@ class ReleaseWorkflowTests(unittest.TestCase):
 
     def test_release_is_manual_main_only_and_exact_source_bound(self):
         self.assertIn("workflow_dispatch:", self.text)
+        events = self.text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertEqual([line.strip() for line in events.splitlines()
+                          if line.startswith("  ") and not line.startswith("   ")], ["workflow_dispatch:"])
+        self.assertIn("timeout-minutes: 15\n", self.text)
+        self.assertIn("cancel-in-progress: false", self.text)
         self.assertIn('test "$GITHUB_REF" = "refs/heads/main"', self.text)
         self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', self.text)
         self.assertIn('test "$remote_main" = "$GITHUB_SHA"', self.text)

@@ -16,4 +16,9 @@ Use the [project map](docs/PROJECT_MAP.md) to trace affected callers and tests.
 Update it in the same PR when those relationships change. Keep temporary
 outputs isolated and remove only your own disposable files before handoff.
 
+Before the first push, check the CI triggers and spending guidance in
+[section 1D](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1d-check-ci-costs-before-triggering-work).
+This repository runs one standard Linux validation job on each PR and each
+push to main. Superseded PR validation can be canceled. Release stays manual.
+
 Public contributions should use pull requests. No accepted plan-amendment file in an instantiated target repository should ever be edited in place.
