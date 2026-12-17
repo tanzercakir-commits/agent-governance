@@ -6,7 +6,7 @@ Before proposing a normative change:
 
 1. State the failure mode or capability gap.
 2. Identify which trust boundary changes.
-3. Edit the canonical source under `spec/parts/`, run `python3 scripts/build_guide.py`, and commit both generated guide copies together.
+3. Edit the canonical source under `spec/parts/`, run `python3 scripts/build_guide.py`, and commit both generated guides and both `GOVERNANCE.json` snapshots together. Regenerate them on a VERSION change too.
 4. Run `python3 scripts/build_guide.py --check`, `python3 scripts/validate_repo.py`, `python3 -m unittest discover -s tests -v`, and `python3 scripts/check_mutations.py` before opening a PR. Reference contracts under `spec/reference/` are embedded into both guides; test behavior with literal outputs and adversarial cases.
 5. Update DESIGN/THREAT_MODEL when the trust model changes.
 6. Add or update an example when semantics change.

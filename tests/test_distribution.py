@@ -44,6 +44,7 @@ class DistributionTests(unittest.TestCase):
                 names = archive.namelist()
                 self.assertTrue(any(name.endswith("/LICENSE") for name in names))
                 for path in (
+                    "GOVERNANCE.json",
                     "methods/README.md",
                     "methods/low-level-contract/METHOD.md",
                     "methods/low-level-contract/examples/frame-decoder.md",
@@ -64,6 +65,8 @@ class DistributionTests(unittest.TestCase):
             with ZipFile(first[1]) as archive:
                 self.assertEqual(set(archive.namelist()), {
                     "project-governance-bootstrap/SKILL.md",
+                    "project-governance-bootstrap/scripts/check_governance.py",
+                    "project-governance-bootstrap/references/GOVERNANCE.json",
                     "project-governance-bootstrap/LICENSE",
                     "project-governance-bootstrap/references/UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md",
                 })
