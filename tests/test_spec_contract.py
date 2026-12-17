@@ -167,6 +167,52 @@ class SourceRegressions(unittest.TestCase):
         self.assertIn("Leave uncertain", common)
         self.assertIn("recurring mistakes", section(self.text, "## Operational reliability"))
 
+    def test_ci_spending_advice_reaches_agents_before_the_first_push(self):
+        common = section(self.text, "## 1D. Check CI costs before triggering work")
+        skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
+        for source in (common, section(self.text, "## Before triggering CI"),
+                       section(skill, "## Before triggering CI")):
+            body = " ".join(source.lower().split())
+            for term in ("before the first push", "free routine checks", "warn once",
+                         "approval expires", "hold only the", "scoped approval", "billing"):
+                with self.subTest(term=term, source=body[:30]):
+                    self.assertIn(term, body)
+        self.assertIn("adds no CI job or merge check", common)
+        self.assertIn("Permission to push code alone grants no spending authority", common)
+        actions = section(self.text, "### GitHub Actions")
+        self.assertIn("Stop usage when budget limit is reached", " ".join(actions.split()))
+
+    def test_linux_ci_has_explicit_job_limits_in_source_and_templates(self):
+        workflows = ROOT / ".github/workflows"
+        templates = re.findall(r"```yaml\n(.*?)\n```", self.text, re.S)
+        self.assertEqual(len(templates), 6)
+        for text in (workflows.joinpath("validate.yml").read_text(),
+                     workflows.joinpath("release.yml").read_text(), *templates):
+            # The supplied examples use two-space indentation and simple job IDs.
+            jobs = re.split(r"^  ([\w-]+):\n", text.split("\njobs:\n", 1)[1], flags=re.M)
+            self.assertGreater(len(jobs), 1)
+            for name, body in zip(jobs[1::2], jobs[2::2]):
+                with self.subTest(job=name):
+                    self.assertEqual(re.findall(r"^    runs-on: (.+)$", body, re.M), ["ubuntu-latest"])
+                    limits = re.findall(r"^    timeout-minutes: ([1-9][0-9]*)$", body, re.M)
+                    self.assertEqual(len(limits), 1)
+                    self.assertLessEqual(int(limits[0]), 15)
+                    self.assertNotIn("\n    strategy:", body)
+
+    def test_only_superseded_pr_builds_are_cancelled(self):
+        validate = (ROOT / ".github/workflows/validate.yml").read_text()
+        build = section(self.text, "### `.github/workflows/build-and-test.yml`")
+        for name, text in (("validate", validate), ("build-and-test", build)):
+            with self.subTest(workflow=name):
+                self.assertIn("group: " + name + "-${{ github.event_name }}-"
+                              "${{ github.event.pull_request.number || github.run_id }}", text)
+                self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", text)
+        self.assertIn("on:\n  pull_request:\n  push:\n    branches: [main]\n", validate)
+        self.assertIn("timeout-minutes: 5\n", validate)
+        for name in ("queue-finalize", "plan-amend-finalize", "governance-final", "main-audit"):
+            workflow = section(self.text, f"### `.github/workflows/{name}.yml`")
+            self.assertIn("cancel-in-progress: false", workflow)
+
     def test_profile_notes_never_enter_embedded_workflows(self):
         for workflow in (
             "build-and-test.yml",

@@ -134,6 +134,24 @@ and tests in existing documentation or `docs/PROJECT_MAP.md`. See
 The [guide](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1b-everyday-practices-for-all-profiles)
 describes these steps. They require no background monitor or automatic file deletion.
 
+### CI spending before the first push
+
+A push can start several workflows. Before triggering CI, the agent checks
+what will run and which costs the owner has authorized. Free routine checks
+stay quiet. When costs are uncertain, the agent gives one short warning in
+the working conversation and offers a safer option. It repeats the warning
+only if exposure increases or approval expires.
+
+For example, a new private-repository matrix with six macOS jobs and a
+20-minute timeout per job can use up to 120 runner-minutes in one run.
+The agent can run focused tests locally while the owner confirms the
+spending controls and approves the expensive run.
+
+The [CI spending guidance](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1d-check-ci-costs-before-triggering-work)
+adds no required status and never changes account settings. The billing owner
+controls the actual limit in [GitHub budgets](https://docs.github.com/en/billing/how-tos/set-up-budgets).
+An email alert alone leaves spending enabled.
+
 ## Safeguards for common agent mistakes
 
 The guide includes practices for the failures seen during development and review:
@@ -168,6 +186,7 @@ REVIEWED for material engineering risk, and STRICT for high-assurance work.
 Preserve existing work and stricter project rules. Use our real tests and CI.
 Set up the project map and safe cleanup practices in section 1B.
 Install the section 1C governance check in this project's agent instructions.
+Review CI triggers and spending under section 1D before pushing.
 Keep unrelated improvements in the backlog.
 Prepare changes on a separate branch and show the results before any
 protected merge or settings change.

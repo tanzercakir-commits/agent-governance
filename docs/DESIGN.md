@@ -72,6 +72,14 @@ The check is advisory. Only a reviewed project decision can advance the
 baseline. Unavailable upstream metadata leaves local policy intact. The
 check runs outside privileged automation and adds no required CI status.
 
+## CI spending
+
+The agent checks the proposed trigger before it can start paid work. The
+billing owner controls the budget. A warning stays in the working conversation
+and creates no new status, approval role or permission to bypass required CI.
+Job timeouts and cancellation of superseded PR checks reduce wasted work.
+Only the provider can enforce an account spending limit.
+
 ## Authority model
 
 ```text

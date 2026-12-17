@@ -63,6 +63,11 @@ metadata, unavailable access and the read-only installed command. The guide
 and package checks cover both snapshot copies. These checks cannot establish
 whether a receiving agent actually runs the command or which changes apply.
 
+Source tests check that spending guidance reaches the agent instructions,
+that jobs in the repository and six workflow examples have explicit timeouts,
+and that PR validation can cancel older runs while release stays manual.
+These tests cannot verify an owner's budget or enforce spending limits.
+
 ## Historical live commissioning evidence
 
 **Availability checked on 2026-09-24:** the owner has deleted the
