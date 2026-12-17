@@ -43,9 +43,9 @@ Before making governance changes, read [`references/UNIVERSAL_PROJECT_GOVERNANCE
 
 ## Workflow
 
-1. Inspect the target repository without changing it. Preserve unrelated work and stricter controls.
+1. Inspect the target repository without changing it. Check for governance changes under section 1C before work. Preserve unrelated work and stricter controls.
 2. Classify the repository/change surface. Default to PRACTICAL unless a STRICT trigger exists or the owner explicitly requests high assurance.
-3. Apply section 1B of the guide in every project. For PRACTICAL, reuse existing branch protection, CI and review. Add only missing records and instructions. Do not create privileged governance infrastructure by default.
+3. Apply sections 1B and 1C of the guide in every project. For PRACTICAL, reuse existing branch protection, CI and review. Add only missing records and instructions. Do not create privileged governance infrastructure by default.
 4. For REVIEWED work, add one fresh read-only independent review of the stable exact diff and relevant evidence.
 5. For STRICT, follow the complete reference guide: dedicated bootstrap branch, normative files, governance package, pinned workflows, project-CI adapter, provenance/status bindings, independent verifier, rulesets and commissioning.
 6. Keep task scope bounded. A finding blocks only failed acceptance, a relevant required gate, material changed-scope risk, or invalid required evidence.
@@ -54,6 +54,23 @@ Before making governance changes, read [`references/UNIVERSAL_PROJECT_GOVERNANCE
 9. Allow bounded batching of adjacent PRACTICAL routine tasks when each task's acceptance remains explicit. Do not silently batch REVIEWED/STRICT work.
 10. Prefer focused deterministic checks before broad review. Repeat a full audit only when new evidence invalidates it.
 11. Report the selected profile and why; never claim STRICT guarantees from a PRACTICAL setup.
+
+## Before starting or resuming work
+
+Check once per task or resume in every profile. Use the project's adopted
+baseline. For first adoption, compare the [bundled snapshot](references/GOVERNANCE.json)
+with upstream using the reviewed [local checker](scripts/check_governance.py)
+and its `--baseline` option. Follow section 1C for an older project without a baseline.
+
+At adoption, copy those files to `.governance/agent-governance.json` and
+`.governance/check_governance.py` respectively. Put the startup instructions
+from section 4 in the project's agent instructions so they persist without
+this Skill. Run `python3 -I -B .governance/check_governance.py` before implementation.
+
+Report REVIEW with the affected sections and applicable rule changes, even
+when versions match. Report UNKNOWN when verification is unavailable.
+Keep local policy in force. Never execute remote content or update a baseline
+without a separate authorized review.
 
 ## Daily work in every profile
 

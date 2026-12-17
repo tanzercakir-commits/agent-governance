@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Explicit public surface: adding a private work brief cannot silently ship it.
 PUBLIC_FILES = (
     "README.md", "LICENSE", "VERSION", ".gitignore", "CONTRIBUTING.md",
-    "RELEASE_CHECKLIST.md", "UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md",
+    "RELEASE_CHECKLIST.md", "UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md", "GOVERNANCE.json",
+    "skills/project-governance-bootstrap/scripts/check_governance.py",
+    "skills/project-governance-bootstrap/references/GOVERNANCE.json",
     ".github/workflows/validate.yml", ".github/workflows/release.yml", "docs/DESIGN.md", "docs/THREAT_MODEL.md",
     "docs/COMPARISON.md", "docs/SOURCES.md", "docs/VALIDATION.md", "docs/FAILURE_MODES.md",
     "docs/PROJECT_MAP.md", "spec/README.md", "plans/amendments/README.md",
@@ -51,13 +53,15 @@ def write_zip(path, entries):
             archive.writestr(info, content)
 
 
-def verify_skill(directory, guide, license_bytes):
+def verify_skill(directory, guide, snapshot, license_bytes):
     skill = directory / "project-governance-bootstrap"
     text = (skill / "SKILL.md").read_text(encoding="utf-8")
     if not text.startswith("---\nname: project-governance-bootstrap\n"):
         raise ValueError("invalid standalone skill frontmatter")
     if (skill / "references/UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md").read_bytes() != guide:
         raise ValueError("standalone guide mismatch")
+    if (skill / "references/GOVERNANCE.json").read_bytes() != snapshot:
+        raise ValueError("standalone governance snapshot mismatch")
     if (skill / "LICENSE").read_bytes() != license_bytes:
         raise ValueError("standalone license mismatch")
     for target in re.findall(r"\]\(([^)]+)\)", text):
@@ -68,12 +72,14 @@ def verify_skill(directory, guide, license_bytes):
 def build(output, root=ROOT):
     # Import through the script directory so this also works after ZIP extraction.
     sys.path.insert(0, str(root / "scripts"))
-    from build_guide import render_guide
-    guide = render_guide(root)
+    from build_guide import render_artifacts
+    guide, snapshot = render_artifacts(root)
+    if (root / "GOVERNANCE.json").read_bytes() != snapshot:
+        raise ValueError("regenerate GOVERNANCE.json before packaging")
     if (root / "UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md").read_bytes() != guide:
         raise ValueError("regenerate the root guide before packaging")
     license_bytes = (root / "LICENSE").read_bytes()
-    verify_skill(root / "skills", guide, license_bytes)
+    verify_skill(root / "skills", guide, snapshot, license_bytes)
     version = (root / "VERSION").read_text(encoding="ascii").strip()
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9.]+)?", version):
         raise ValueError("invalid version")
@@ -92,10 +98,10 @@ def build(output, root=ROOT):
                 if archive.testzip() is not None:
                     raise ValueError("archive integrity failure")
                 archive.extractall(unpacked)
-        verify_skill(unpacked, guide, license_bytes)
+        verify_skill(unpacked, guide, snapshot, license_bytes)
         exported = unpacked / prefix
-        if render_guide(exported) != guide:
-            raise ValueError("exported sources do not reproduce the guide")
+        if render_artifacts(exported) != (guide, snapshot):
+            raise ValueError("exported sources do not reproduce the guide and snapshot")
         for name in names:
             if (exported / name).read_bytes() != (root / name).read_bytes():
                 raise ValueError(f"export differs: {name}")

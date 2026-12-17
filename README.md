@@ -20,6 +20,35 @@ This README describes the source in this checkout. `main` may be ahead of the
 latest published package. For a released snapshot, use the guide or Skill from
 that release and verify the download against its `SHA256SUMS`.
 
+### Checking for new rules before work
+
+In all three profiles the agent checks once per task or resume. The
+[local checker](skills/project-governance-bootstrap/scripts/check_governance.py)
+compares the project's adopted version and per-section fingerprints with
+[GOVERNANCE.json](GOVERNANCE.json) on this repository's `main` branch.
+This catches edits between releases. For example, section 1B added the
+project map and cleanup rules while the source version stayed at 0.2.0.
+
+After [setup](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1c-check-for-governance-changes-before-work)
+the project's agent instructions call this read-only command.
+
+```bash
+python3 -I -B .governance/check_governance.py
+```
+
+| Result | Next step |
+|---|---|
+| `MATCH` | Continue with the adopted rules. |
+| `REVIEW` | Inspect added, changed and removed sections and report what affects the project. Propose adoption separately. |
+| `UNKNOWN` | Explain what could not be checked. Keep local rules in effect. |
+
+The check sends no project data and installs nothing. To compare offline,
+pass `--against PATH_TO_SNAPSHOT`. Existing projects need a one-time setup.
+Ask the agent to follow section 1C using the project's approved source.
+For older releases, `python3 scripts/build_guide.py --snapshot-from PATH_TO_OLD_SOURCE`
+prints the baseline from the original guide and VERSION. If their origin
+is uncertain, reconcile local rules first.
+
 ## What it helps with
 
 - **Continuity:** keep the plan, task queue, progress and decisions in the repository so another session can pick up the work.
@@ -138,6 +167,7 @@ Choose the lightest profile that fits the risk: PRACTICAL by default,
 REVIEWED for material engineering risk, and STRICT for high-assurance work.
 Preserve existing work and stricter project rules. Use our real tests and CI.
 Set up the project map and safe cleanup practices in section 1B.
+Install the section 1C governance check in this project's agent instructions.
 Keep unrelated improvements in the backlog.
 Prepare changes on a separate branch and show the results before any
 protected merge or settings change.
@@ -149,8 +179,8 @@ protections; installing those controls requires explicit owner authorization.
 
 **Using an Agent Skill:** copy the whole
 [`skills/project-governance-bootstrap/`](skills/project-governance-bootstrap/SKILL.md)
-folder into your agent's supported skills directory, including `references/`
-and `LICENSE`. Then ask the agent to use `project-governance-bootstrap`.
+folder into your agent's supported skills directory, including `references/`,
+`scripts/` and `LICENSE`. Then ask the agent to use `project-governance-bootstrap`.
 The single-file guide works without installing a Skill.
 
 An independent reviewer can be another agent or a person. The protocol does not

@@ -57,6 +57,12 @@ Python 3.11+ `-P` with the protected governance import path. The receiving lab
 also executed the actual commands under harmless root-module shadows; its
 local evidence remains distinct from hosted-runtime and live acceptance.
 
+Startup tests compare snapshots offline and simulate the upstream response.
+They cover same-version changes, version-only changes, missing or invalid
+metadata, unavailable access and the read-only installed command. The guide
+and package checks cover both snapshot copies. These checks cannot establish
+whether a receiving agent actually runs the command or which changes apply.
+
 ## Historical live commissioning evidence
 
 **Availability checked on 2026-09-24:** the owner has deleted the

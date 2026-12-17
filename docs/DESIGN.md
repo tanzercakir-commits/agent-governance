@@ -60,6 +60,18 @@ boundary of a correction. A retained working note helps prevent rediscovery; it
 is not trusted completion evidence. See the [failure model](FAILURE_MODES.md)
 for the scenarios, expected evidence and limits of instruction-only controls.
 
+## Checking for upstream changes
+
+Every profile keeps a snapshot of the source it adopted. The local checker
+compares it with a small public JSON file before implementation. Version
+and digest comparisons are independent because rules can change between
+releases. Section IDs narrow the diff an agent needs to inspect. A changed
+digest alone cannot distinguish an editorial correction from a new rule.
+
+The check is advisory. Only a reviewed project decision can advance the
+baseline. Unavailable upstream metadata leaves local policy intact. The
+check runs outside privileged automation and adds no required CI status.
+
 ## Authority model
 
 ```text

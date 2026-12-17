@@ -61,6 +61,21 @@ before another attempt, affected-boundary coverage and scoped verification.
 Those process requirements supplement the existing gates; they neither implement
 new runtime enforcement here nor establish a measured reduction in recurrence.
 
+## Upstream update discovery
+
+The public snapshot can be stale, unavailable or misleading. Its digests
+identify differences and provide no independent proof of authenticity.
+The reviewed checker requests one fixed public HTTPS URL with a timeout,
+rejects redirects, bounds the response and validates its structure. It
+sends no project identifiers or local rules and requires no GitHub credentials. Supplied snapshots
+allow offline comparison when outbound access is restricted.
+
+Treat upstream content and proposed checker changes as untrusted. Inspect
+the corresponding source before proposing adoption. Keep the checker out
+of privileged workflows. STRICT already protects the baseline and checker
+under `.governance/`. Neither the result nor loss of connectivity can
+change local rules, grant permission or satisfy a completion gate.
+
 ## Contract precision
 
 `project_amendment` distinguishes pending queues from exact terminal regions and rejects malformed/mixed input. The same projection is used by the finalizer and all amendment validators. Sentinel mentions in the header are not terminal state. A structural self-check is not evidence of accepted completion.

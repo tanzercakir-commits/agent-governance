@@ -138,8 +138,21 @@ class SourceRegressions(unittest.TestCase):
         self.assertIn("not raw-byte or edit-history binding", self.text)
         self.assertIn("Missing/non-string API bodies", self.text)
 
+    def test_governance_check_is_in_project_instructions_and_skill(self):
+        common = section(self.text, "## 1C. Check for governance changes before work")
+        self.assertIn("every profile", common)
+        agents = section(self.text, "## Before starting or resuming work")
+        skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
+        for instructions in (agents, section(skill, "## Before starting or resuming work")):
+            self.assertIn("python3 -I -B .governance/check_governance.py", instructions)
+            self.assertIn(".governance/agent-governance.json", instructions)
+            self.assertIn("REVIEW", instructions)
+            self.assertIn("UNKNOWN", instructions)
+        self.assertIn("Never auto-apply", agents)
+        self.assertIn("Check governance updates", section(self.text, "## STRICT task lifecycle"))
+
     def test_project_map_and_cleanup_travel_with_the_guide_and_skill(self):
-        common = self.text.split("## 1B. Everyday practices for all profiles", 1)[1].split("## 2. ", 1)[0]
+        common = self.text.split("## 1B. Everyday practices for all profiles", 1)[1].split("## 1C. ", 1)[0]
         agents = section(self.text, "## Project map and cleanup")
         skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("PRACTICAL, REVIEWED and STRICT", common)
