@@ -172,12 +172,39 @@ failed checks. Recheck each path immediately before removal. Only remove
 unchanged, disposable files created by this task within its authorized work
 area. Never follow symlinks or use blanket clean, reset or wildcard deletion.
 
-Preserve user work, pre-existing or shared files, tracked files, deliverables,
-required evidence and retained diagnostics. Ignored or untracked status alone
-never proves ownership. Leave uncertain items in place and report the path
-and reason safely. Route obsolete project files through normal scoped review.
-Recheck the final diff, working tree and scratch area against the starting
-state. Report any leftovers or blockers in the existing handoff.
+During scratch cleanup, preserve user work, pre-existing or shared files,
+tracked files, deliverables, required evidence and retained diagnostics.
+Ignored or untracked status alone never proves ownership. Leave uncertain
+items in place and report the path and reason safely.
+
+### Remove obsolete project files
+
+Check what the task makes redundant, including superseded scripts, templates
+and generated copies. Remove obsolete project files within the authorized
+scope in the same reviewed change. Before each deletion, verify project
+ownership and check for local edits. Confirm that no supported caller or
+retention rule still needs the file. Check indirect consumers such as
+build manifests, scheduled jobs, dynamic loaders and external callers.
+Age, size or an empty text search cannot establish that a file is unused.
+
+Update references and the project map, then run the affected tests and
+build or packaging checks. For example, when retiring an export format,
+remove its unused template and packaging entry together. If a nightly job
+still loads the template by name, keep it until that dependency is resolved.
+Preserve protected records, evidence and user work. Leave uncertain files
+in place and defer unrelated cleanup.
+
+At handoff, compare the final diff, working tree and scratch area with
+the starting state. Explain each project deletion and report any leftovers
+or blockers in the existing handoff.
+
+### Keep agent storage separate
+
+Keep personal agent storage outside project cleanup. Treat project-local
+`.codex/` settings as configuration. Codex stores sessions, credentials
+and worktrees in `CODEX_HOME` (normally `~/.codex`). Even if that directory
+sits inside the checkout, inspecting or changing it for storage maintenance
+requires separate authorization.
 
 ## 1C. Check for governance changes before work
 
@@ -463,8 +490,10 @@ Before implementation on each task or resume, run `python3 -I -B .governance/che
 ## Project map and cleanup
 
 - At start or resume, check the map against current source, manifests and tests. Trace callers, dependencies and side effects to select checks. Update affected rows and remove stale references in the same change. Mark uncertain links as unknown.
-- Note existing work, including ignored and untracked files, before writing. Isolate scratch files. At handoff or sooner, recheck ownership and remove only unchanged, disposable files this task created in its authorized area. Never follow symlinks or use bulk deletion. Preserve user work, shared, pre-existing and tracked files, deliverables and retained evidence. Leave uncertain files in place and report why.
-- Compare the final diff, map, working tree and scratch area with the starting state. Keep working notes outside protected records. Reviewers stay read-only.
+- Note existing work, including ignored and untracked files, before writing. Isolate scratch files. At handoff or sooner, recheck ownership and remove only unchanged, disposable files this task created in its authorized area. Never follow symlinks or use bulk deletion. Keep shared, pre-existing and tracked files out of scratch cleanup. Preserve user work, deliverables and retained evidence.
+- Remove obsolete project files within the authorized scope in the same reviewed change. Verify ownership and check for local edits, direct and indirect consumers and retention rules first. Update references and the map, then run affected checks. Leave uncertain files in place and report why. Defer unrelated cleanup.
+- Treat project-local `.codex/` settings as configuration. Keep personal agent storage such as `CODEX_HOME` (normally `~/.codex`) outside project cleanup.
+- Compare the final diff, map, working tree and scratch area with the starting state. Explain each project deletion at handoff. Keep working notes outside protected records. Reviewers stay read-only.
 
 ## Verification proportionality
 
@@ -589,7 +618,7 @@ Runs only from code already present on the protected default branch. For ordinar
 1. Confirm the front task and clean working state. Check governance updates as specified in AGENTS.md. Identify existing local files to preserve.
 2. Create one task branch from current `{{DEFAULT_BRANCH}}`.
 3. Record a unique implementer-run identity in the PR body.
-4. Consult the project map and relevant working notes. Implement only the authorized atomic scope and update affected map entries.
+4. Consult the project map and relevant working notes. Implement only the authorized atomic scope, remove obsolete project files as specified in AGENTS.md and update affected map entries.
 5. Run project CI, governance tests, and relevant adversarial checks.
 6. Clean up temporary files as specified in AGENTS.md and check the map against the diff. Apply the CI spending check before pushing a stable implementation head and opening a draft PR.
 7. Wait for exact-head CI success.
@@ -2546,18 +2575,18 @@ if __name__ == "__main__":
 {
   "schema": "agent-governance/v1",
   "version": "0.2.0",
-  "rules_sha256": "f38aca914384d9bb11ae08ec9d9d5e171e9df28fd9fd7924c7034f77b1b6924a",
+  "rules_sha256": "cecf6fe9a73a454d0f80854ab23e9096e6e11339fcf8d7a45ee47dbc8ce401ca",
   "sections": {
     "1": "ec60958d58869995ba09bb9548eb0680375a2b65fb3143b522b09eae7eb7e6ff",
     "1A": "7ac8fecf76c01616800b58f54e972716f01dd572dc1c5aa04b393ff7ef4d7caa",
-    "1B": "c5494a5f62c86a49980247f01ecb47be69a9a6dd175c7aaf6c7c2a530fe298c8",
+    "1B": "b67d96fd99d5039aed45b70676962fb3d9d0054922c016f2ba3186c49acf9c13",
     "1C": "3fecd67e62d27fbe67eaee2a30751e857721c7769615b65116ef89730debbe59",
     "1D": "8ad7016e7042a8791367d3f9ff235205069b8e7eca13ee007555b7d52d678519",
     "2": "b5c1f200dbcde5477215720bf23cdb78c1196e69a28c3f2b3537b23ad925011c",
     "3": "ada9c71570dec3e5f107defeaee097f0e4a8685f4e8841c4dfa5139edef6e0d0",
-    "4": "7b26a56194413177acb62dbf8921f419cad207b895dfd5bfa5c4ae9cb4685b8e",
+    "4": "488c083c5e0fbbc21d9d1cff7d5e93857863357fab092cde0bdc7e30cb2678d5",
     "5": "6b2045de4189ecbec7b357e9e2db794221ba455f31db1fbd7a6d243c747a6e29",
-    "6": "c6460c530e9b8443e7d8e69df7b2cab59eeb7d3d06129029386e873da17828cd",
+    "6": "2ec68162b39fd668879f68adf3e114a6993a3caaa0539d2523aedd6292f295e6",
     "7": "d4a560537c7dfc7a6717d4107e6c87b1530ae37151f2a50fa39b0ef8f4050ba5",
     "7A": "32593e172a7bf3b3267f70175a301285615a7ea64714ab9c6feeb4e348ec6dcb",
     "8": "bd0c7bf3d5becadbb9d68fe261979e008f461584e03ec2ca6e425156ac78d4ad",

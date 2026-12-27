@@ -93,7 +93,10 @@ Carry these rules into the project's agent instructions at bootstrap.
 
 - Create or refresh a function and dependency map in the existing architecture docs or `docs/PROJECT_MAP.md`. Before changes, verify relevant callers, dependencies and tests against source. Update affected rows in the same change.
 - At start or resume, consult existing incident notes and failed checks for recurring mistakes on those paths. Apply relevant verified corrections before acting.
-- Note existing work before writing. Isolate temporary files and clean up only verified, unchanged, disposable files this task created in its authorized area. Preserve user work, ignored or untracked files of uncertain origin, tracked files, deliverables and evidence. Avoid bulk deletion and symlinks. Check the diff, map and workspace before handoff and report anything left unresolved. Reviewers remain read-only.
+- Note existing work, including ignored and untracked files, before writing. Isolate scratch files and clean up only verified, unchanged, disposable files this task created in its authorized area. Keep tracked and pre-existing files out of scratch cleanup. Preserve user work, deliverables and evidence. Avoid bulk deletion and symlinks.
+- Remove obsolete project files within the authorized scope in the same reviewed change. Check ownership, local edits, direct and indirect consumers and retention rules before removal. Update references and the map, then run affected checks. Leave uncertain files in place and defer unrelated cleanup.
+- Treat project-local `.codex/` settings as configuration. Keep personal agent storage such as `CODEX_HOME` (normally `~/.codex`) outside project cleanup.
+- Check the diff, map and workspace before handoff. Explain deletions and report anything left unresolved. Reviewers remain read-only.
 
 ## Non-negotiable behaviors
 

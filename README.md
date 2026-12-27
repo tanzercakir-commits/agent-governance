@@ -126,13 +126,44 @@ and tests in existing documentation or `docs/PROJECT_MAP.md`. See
 
 1. Before editing, check the relevant paths against source and look up earlier
    mistakes in existing notes. Use the map to choose which callers to test.
-2. Update affected entries alongside the code when relationships change.
-3. Before handoff, compare the map and the final diff. Clean up only disposable
-   files the task created and still owns. Preserve user files, deliverables
-   and evidence. Leave uncertain files in place and flag them.
+2. Remove project files the task makes obsolete in the same reviewed change.
+   Check ownership, scope, remaining consumers and retention rules first.
+   Update references and the map whenever relationships change, then test
+   the affected paths.
+3. Before handoff, compare the map and the final diff. Limit scratch cleanup to
+   disposable files the task created and still owns. Preserve user files,
+   deliverables and evidence. Leave uncertain files in place and flag them.
 
 The [guide](UNIVERSAL_PROJECT_GOVERNANCE_GUIDE.md#1b-everyday-practices-for-all-profiles)
 describes these steps. They require no background monitor or automatic file deletion.
+
+### Codex storage
+
+Project cleanup leaves personal agent storage alone. A repository's `.codex/`
+can hold project settings. Your Codex home can hold sessions and worktrees
+from multiple projects.
+
+To see which entries use the most space on macOS or Linux, run this read-only
+command locally. It lists top-level sizes in KiB, largest first. Keep the
+output private.
+
+```sh
+find "${CODEX_HOME:-$HOME/.codex}" -mindepth 1 -maxdepth 1 -exec du -sk {} + | sort -nr
+```
+
+- For one-off runs you won't resume,
+  [`codex exec --ephemeral`](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/cli.rs#L88-L90)
+  avoids saving session files.
+- [`history.max_bytes`](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json#L2803-L2811)
+  limits only `history.jsonl`. It leaves session files untouched.
+- [Archiving](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/thread-store/src/local/archive_thread.rs#L80-L120)
+  moves local sessions to `archived_sessions/` under the same home.
+
+If session files account for the space, back up anything you need. If your
+CLI lists `delete` in `codex --help`, review `codex delete --help` and use
+`codex delete SESSION_ID` only for an inactive session you can discard.
+[Deletion is permanent and includes child sessions](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/session_archive_commands.rs#L208-L227).
+Verify the ID at the prompt. Avoid deleting files or databases by hand.
 
 ### CI spending before the first push
 
