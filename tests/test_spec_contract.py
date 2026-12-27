@@ -167,6 +167,20 @@ class SourceRegressions(unittest.TestCase):
         self.assertIn("Leave uncertain", common)
         self.assertIn("recurring mistakes", section(self.text, "## Operational reliability"))
 
+    def test_project_removals_require_review_and_exclude_personal_storage(self):
+        common = self.text.split("## 1B. Everyday practices for all profiles", 1)[1].split("## 1C. ", 1)[0]
+        skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
+        for source in (common, section(self.text, "## Project map and cleanup"),
+                       section(skill, "## Daily work in every profile")):
+            body = " ".join(source.lower().split())
+            for term in ("remove obsolete project files", "authorized scope",
+                         "same reviewed change", "local edits", "indirect consumers",
+                         "leave uncertain files in place", "project-local `.codex/`",
+                         "`codex_home`", "`~/.codex`", "outside project cleanup"):
+                with self.subTest(term=term, source=body[:30]):
+                    self.assertIn(term, body)
+        self.assertIn("remove obsolete project files", section(self.text, "## STRICT task lifecycle"))
+
     def test_ci_spending_advice_reaches_agents_before_the_first_push(self):
         common = section(self.text, "## 1D. Check CI costs before triggering work")
         skill = (ROOT / "skills/project-governance-bootstrap/SKILL.md").read_text(encoding="utf-8")
